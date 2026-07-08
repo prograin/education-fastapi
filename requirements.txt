@@ -3,3 +3,4 @@ pydantic==2.13.4
 pydantic-settings==2.11.0
 SQLAlchemy==2.0.51
 uvicorn==0.39.0
+psycopg2==2.9.12
