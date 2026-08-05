@@ -1,0 +1,272 @@
+```html
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ساخت کاربر</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Tahoma, Arial, sans-serif;
+        background: linear-gradient(135deg, #eef2ff, #f8fafc);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 420px;
+        padding: 32px;
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        margin-top: 0;
+        margin-bottom: 24px;
+        text-align: center;
+        color: #1e293b;
+      }
+
+      .field {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #475569;
+        font-size: 14px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-size: 15px;
+        outline: none;
+        transition: 0.2s;
+      }
+
+      input:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      }
+
+      button {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 10px;
+        background: #4f46e5;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        background: #4338ca;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      #message {
+        display: none;
+        margin-top: 18px;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .success {
+        display: block !important;
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .error {
+        display: block !important;
+        background: #fee2e2;
+        color: #991b1b;
+      }
+
+      #userResult {
+        display: none;
+        margin-top: 18px;
+        padding: 18px;
+        border: 1px solid #c7d2fe;
+        border-radius: 12px;
+        background: #eef2ff;
+      }
+
+      #userResult h2 {
+        margin-top: 0;
+        margin-bottom: 14px;
+        color: #3730a3;
+        font-size: 18px;
+      }
+
+      .result-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 9px 0;
+        border-bottom: 1px solid #dbeafe;
+      }
+
+      .result-row:last-child {
+        border-bottom: none;
+      }
+
+      .result-label {
+        color: #475569;
+      }
+
+      .result-value {
+        color: #1e293b;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>ساخت کاربر جدید</h1>
+
+      <form id="userForm" autocomplete="off">
+        <div class="field">
+          <label for="username">نام کاربری</label>
+
+          <input
+            type="text"
+            id="username"
+            placeholder="مثلاً ali"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="fullName">نام کامل</label>
+
+          <input
+            type="text"
+            id="fullName"
+            placeholder="مثلاً علی احمدی"
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="submit" id="submitButton">ساخت کاربر</button>
+
+        <div id="message"></div>
+      </form>
+
+      <div id="userResult">
+        <h2>اطلاعات کاربر ساخته‌شده</h2>
+
+        <div class="result-row">
+          <span class="result-label">شناسه:</span>
+          <span class="result-value" id="resultId">-</span>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label">نام کاربری:</span>
+          <span class="result-value" id="resultUsername">-</span>
+        </div>
+
+        <div class="result-row">
+          <span class="result-label">نام کامل:</span>
+          <span class="result-value" id="resultFullName">-</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("userForm");
+      const message = document.getElementById("message");
+      const submitButton = document.getElementById("submitButton");
+      const userResult = document.getElementById("userResult");
+
+      const resultId = document.getElementById("resultId");
+      const resultUsername = document.getElementById("resultUsername");
+      const resultFullName = document.getElementById("resultFullName");
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+
+        const fullName = document.getElementById("fullName").value.trim();
+
+        message.className = "";
+        message.style.display = "none";
+        userResult.style.display = "none";
+
+        submitButton.disabled = true;
+        submitButton.textContent = "در حال ساخت...";
+
+        try {
+          const response = await fetch("http://127.0.0.1:8000/users", {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json",
+            },
+
+            body: JSON.stringify({
+              username: username,
+              full_name: fullName || null,
+            }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.detail || "خطا در ساخت کاربر");
+          }
+
+          message.textContent = "کاربر با موفقیت ساخته شد";
+
+          message.className = "success";
+
+          resultId.textContent = data.id ?? "نامشخص";
+          resultUsername.textContent = data.username ?? "نامشخص";
+
+          resultFullName.textContent = data.full_name ?? "وارد نشده";
+
+          userResult.style.display = "block";
+
+          console.log("Response data:", data);
+
+          form.reset();
+        } catch (error) {
+          message.textContent = error.message;
+          message.className = "error";
+
+          console.error(error);
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = "ساخت کاربر";
+        }
+      });
+    </script>
+  </body>
+</html>
+```
