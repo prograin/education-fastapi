@@ -1,12 +1,15 @@
 from app.db.base import Base
+from app.db.seed import create_products_seed
 from app.db.session import engine
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes.users import router as users_router
+from app.api.routes.products import router as products_router
 
 
 Base.metadata.drop_all(engine)
 Base.metadata.create_all(engine)
+create_products_seed()
 
 app = FastAPI()
 
@@ -18,6 +21,7 @@ app.add_middleware(
 )
 
 app.include_router(users_router)
+app.include_router(products_router)
 
 
 @app.get('/')
