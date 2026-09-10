@@ -1,11 +1,9 @@
-```html
 <!doctype html>
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>ساخت کاربر</title>
+    <title>محصولات</title>
 
     <style>
       * {
@@ -15,258 +13,375 @@
       body {
         margin: 0;
         min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
         font-family: Tahoma, Arial, sans-serif;
-        background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        background: #f5f7fb;
+        color: #172033;
       }
 
-      .container {
-        width: 100%;
-        max-width: 420px;
-        padding: 32px;
-        background: white;
-        border-radius: 18px;
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      .page {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
       }
 
       h1 {
-        margin-top: 0;
-        margin-bottom: 24px;
-        text-align: center;
-        color: #1e293b;
+        margin: 0;
+        font-size: 28px;
+        color: #111827;
       }
 
-      .field {
-        margin-bottom: 18px;
+      .summary {
+        margin-top: 8px;
+        color: #64748b;
+        font-size: 14px;
       }
 
-      label {
-        display: block;
-        margin-bottom: 8px;
+      .limit-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #475569;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      select {
+        min-width: 80px;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #fff;
+        color: #172033;
+        font: inherit;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      table {
+        width: 100%;
+        min-width: 760px;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: right;
+        vertical-align: top;
+      }
+
+      th {
+        background: #f8fafc;
+        color: #475569;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      td {
+        color: #1f2937;
+        font-size: 14px;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .product-name {
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .description {
+        max-width: 420px;
+        color: #64748b;
+        line-height: 1.7;
+      }
+
+      .price {
+        direction: ltr;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .status {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: #fff;
+        color: #64748b;
+        border: 1px solid #e2e8f0;
+      }
+
+      .status.error {
+        color: #991b1b;
+        background: #fef2f2;
+        border-color: #fecaca;
+      }
+
+      .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .pagination-info {
         color: #475569;
         font-size: 14px;
       }
 
-      input {
-        width: 100%;
-        padding: 12px 14px;
-        border: 1px solid #cbd5e1;
-        border-radius: 10px;
-        font-size: 15px;
-        outline: none;
-        transition: 0.2s;
-      }
-
-      input:focus {
-        border-color: #6366f1;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      .pagination-actions {
+        display: flex;
+        gap: 8px;
       }
 
       button {
-        width: 100%;
-        padding: 13px;
-        border: none;
-        border-radius: 10px;
-        background: #4f46e5;
-        color: white;
-        font-size: 16px;
+        min-width: 96px;
+        padding: 10px 14px;
+        border: 1px solid #2563eb;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font: inherit;
         cursor: pointer;
-        transition: 0.2s;
       }
 
-      button:hover {
-        background: #4338ca;
+      button.secondary {
+        background: #fff;
+        color: #2563eb;
       }
 
       button:disabled {
-        opacity: 0.6;
+        border-color: #cbd5e1;
+        background: #e2e8f0;
+        color: #94a3b8;
         cursor: not-allowed;
       }
 
-      #message {
-        display: none;
-        margin-top: 18px;
-        padding: 12px;
-        border-radius: 10px;
-        text-align: center;
-      }
+      @media (max-width: 700px) {
+        .page {
+          width: min(100% - 24px, 1100px);
+          padding: 20px 0;
+        }
 
-      .success {
-        display: block !important;
-        background: #dcfce7;
-        color: #166534;
-      }
+        .toolbar,
+        .pagination {
+          align-items: stretch;
+          flex-direction: column;
+        }
 
-      .error {
-        display: block !important;
-        background: #fee2e2;
-        color: #991b1b;
-      }
+        .pagination-actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
 
-      #userResult {
-        display: none;
-        margin-top: 18px;
-        padding: 18px;
-        border: 1px solid #c7d2fe;
-        border-radius: 12px;
-        background: #eef2ff;
-      }
-
-      #userResult h2 {
-        margin-top: 0;
-        margin-bottom: 14px;
-        color: #3730a3;
-        font-size: 18px;
-      }
-
-      .result-row {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 9px 0;
-        border-bottom: 1px solid #dbeafe;
-      }
-
-      .result-row:last-child {
-        border-bottom: none;
-      }
-
-      .result-label {
-        color: #475569;
-      }
-
-      .result-value {
-        color: #1e293b;
-        font-weight: bold;
-        overflow-wrap: anywhere;
+        button {
+          width: 100%;
+          min-width: 0;
+        }
       }
     </style>
   </head>
 
   <body>
-    <div class="container">
-      <h1>ساخت کاربر جدید</h1>
-
-      <form id="userForm" autocomplete="off">
-        <div class="field">
-          <label for="username">نام کاربری</label>
-
-          <input
-            type="text"
-            id="username"
-            placeholder="مثلاً ali"
-            autocomplete="off"
-            required
-          />
+    <main class="page">
+      <div class="toolbar">
+        <div>
+          <h1>محصولات</h1>
+          <div class="summary" id="summary">در حال دریافت محصولات...</div>
         </div>
 
-        <div class="field">
-          <label for="fullName">نام کامل</label>
+        <label class="limit-control" for="limitSelect">
+          تعداد در هر صفحه
+          <select id="limitSelect">
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+          </select>
+        </label>
+      </div>
 
-          <input
-            type="text"
-            id="fullName"
-            placeholder="مثلاً علی احمدی"
-            autocomplete="off"
-          />
-        </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>شناسه</th>
+              <th>نام محصول</th>
+              <th>توضیحات</th>
+              <th>قیمت</th>
+              <th>موجودی</th>
+              <th>تاریخ ایجاد</th>
+            </tr>
+          </thead>
+          <tbody id="productsBody"></tbody>
+        </table>
+      </div>
 
-        <button type="submit" id="submitButton">ساخت کاربر</button>
+      <div class="status" id="status">در حال بارگذاری...</div>
 
-        <div id="message"></div>
-      </form>
-
-      <div id="userResult">
-        <h2>اطلاعات کاربر ساخته‌شده</h2>
-
-        <div class="result-row">
-          <span class="result-label">شناسه:</span>
-          <span class="result-value" id="resultId">-</span>
-        </div>
-
-        <div class="result-row">
-          <span class="result-label">نام کاربری:</span>
-          <span class="result-value" id="resultUsername">-</span>
-        </div>
-
-        <div class="result-row">
-          <span class="result-label">نام کامل:</span>
-          <span class="result-value" id="resultFullName">-</span>
+      <div class="pagination">
+        <div class="pagination-info" id="pageInfo">صفحه 1</div>
+        <div class="pagination-actions">
+          <button class="secondary" type="button" id="prevButton">قبلی</button>
+          <button type="button" id="nextButton">بعدی</button>
         </div>
       </div>
-    </div>
+    </main>
 
     <script>
-      const form = document.getElementById("userForm");
-      const message = document.getElementById("message");
-      const submitButton = document.getElementById("submitButton");
-      const userResult = document.getElementById("userResult");
+      const productsBody = document.getElementById("productsBody");
+      const summary = document.getElementById("summary");
+      const statusBox = document.getElementById("status");
+      const pageInfo = document.getElementById("pageInfo");
+      const prevButton = document.getElementById("prevButton");
+      const nextButton = document.getElementById("nextButton");
+      const limitSelect = document.getElementById("limitSelect");
 
-      const resultId = document.getElementById("resultId");
-      const resultUsername = document.getElementById("resultUsername");
-      const resultFullName = document.getElementById("resultFullName");
+      let currentPage = 1;
+      let currentLimit = Number(limitSelect.value);
+      let totalItems = 0;
 
-      form.addEventListener("submit", async function (event) {
-        event.preventDefault();
+      function formatPrice(price) {
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+        }).format(price);
+      }
 
-        const username = document.getElementById("username").value.trim();
+      function formatDate(value) {
+        if (!value) {
+          return "-";
+        }
 
-        const fullName = document.getElementById("fullName").value.trim();
+        return new Intl.DateTimeFormat("fa-IR", {
+          dateStyle: "medium",
+          timeStyle: "short",
+        }).format(new Date(value));
+      }
 
-        message.className = "";
-        message.style.display = "none";
-        userResult.style.display = "none";
+      function setLoading(isLoading) {
+        prevButton.disabled = isLoading || currentPage <= 1;
+        nextButton.disabled = isLoading || currentPage >= getTotalPages();
+        limitSelect.disabled = isLoading;
+      }
 
-        submitButton.disabled = true;
-        submitButton.textContent = "در حال ساخت...";
+      function getTotalPages() {
+        return Math.max(1, Math.ceil(totalItems / currentLimit));
+      }
+
+      function updatePagination() {
+        const totalPages = getTotalPages();
+
+        pageInfo.textContent = `صفحه ${currentPage} از ${totalPages}`;
+        summary.textContent = `مجموع محصولات: ${totalItems}`;
+        prevButton.disabled = currentPage <= 1;
+        nextButton.disabled = currentPage >= totalPages;
+      }
+
+      function renderProducts(products) {
+        productsBody.innerHTML = "";
+
+        if (!products.length) {
+          productsBody.innerHTML = `
+            <tr>
+              <td colspan="6">محصولی برای نمایش وجود ندارد.</td>
+            </tr>
+          `;
+          return;
+        }
+
+        products.forEach((product) => {
+          const row = document.createElement("tr");
+
+          row.innerHTML = `
+            <td>${product.id}</td>
+            <td class="product-name">${product.name}</td>
+            <td class="description">${product.description || "-"}</td>
+            <td class="price">${formatPrice(product.price)}</td>
+            <td>${product.stock}</td>
+            <td>${formatDate(product.created_at)}</td>
+          `;
+
+          productsBody.appendChild(row);
+        });
+      }
+
+      async function loadProducts() {
+        statusBox.className = "status";
+        statusBox.textContent = "در حال بارگذاری...";
+        setLoading(true);
 
         try {
-          const response = await fetch("http://127.0.0.1:8000/users", {
-            method: "POST",
-
-            headers: {
-              "Content-Type": "application/json",
-            },
-
-            body: JSON.stringify({
-              username: username,
-              full_name: fullName || null,
-            }),
+          const params = new URLSearchParams({
+            page: currentPage,
+            limit: currentLimit,
           });
-
+          const response = await fetch(`http://127.0.0.1:8000/products/?${params}`);
           const data = await response.json();
 
           if (!response.ok) {
-            throw new Error(data.detail || "خطا در ساخت کاربر");
+            throw new Error(data.detail || "خطا در دریافت محصولات");
           }
 
-          message.textContent = "کاربر با موفقیت ساخته شد";
+          totalItems = data.total || 0;
 
-          message.className = "success";
+          const totalPages = getTotalPages();
+          if (currentPage > totalPages) {
+            currentPage = totalPages;
+            await loadProducts();
+            return;
+          }
 
-          resultId.textContent = data.id ?? "نامشخص";
-          resultUsername.textContent = data.username ?? "نامشخص";
-
-          resultFullName.textContent = data.full_name ?? "وارد نشده";
-
-          userResult.style.display = "block";
-
-          console.log("Response data:", data);
-
-          form.reset();
+          renderProducts(data.items || []);
+          statusBox.textContent = data.items?.length
+            ? "محصولات با موفقیت دریافت شدند."
+            : "محصولی برای نمایش وجود ندارد.";
+          updatePagination();
         } catch (error) {
-          message.textContent = error.message;
-          message.className = "error";
-
-          console.error(error);
+          productsBody.innerHTML = "";
+          statusBox.textContent = error.message;
+          statusBox.className = "status error";
         } finally {
-          submitButton.disabled = false;
-          submitButton.textContent = "ساخت کاربر";
+          setLoading(false);
+        }
+      }
+
+      prevButton.addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage -= 1;
+          loadProducts();
         }
       });
+
+      nextButton.addEventListener("click", () => {
+        if (currentPage < getTotalPages()) {
+          currentPage += 1;
+          loadProducts();
+        }
+      });
+
+      limitSelect.addEventListener("change", () => {
+        currentLimit = Number(limitSelect.value);
+        currentPage = 1;
+        loadProducts();
+      });
+
+      loadProducts();
     </script>
   </body>
 </html>
-```

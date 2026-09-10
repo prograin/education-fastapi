@@ -1,19 +1,28 @@
-from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import CursorResult, select, delete, update
+from fastapi import APIRouter, Depends, HTTPException, status, Query
+from sqlalchemy import CursorResult, select, delete, update, func
 from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.models.product import Product
-from app.schemas.product import CreateProduct, ResponseProduct, UpdateProduct
+from app.schemas.product import CreateProduct, ResponseProduct, UpdateProduct, PaginatedProducts
 
 router = APIRouter(prefix='/products')
 
 
-@router.get('/', response_model=list[ResponseProduct])
-def get_product(db: Session = Depends(get_db)):
-    stmt = select(Product)
+@router.get('/', response_model=PaginatedProducts)
+def get_product(
+    page: int = Query(default=1, ge=1),
+    limit: int = Query(default=3, ge=1),
+    db: Session = Depends(get_db)
+):
+    stmt_count = select(func.count()).select_from(Product)
+    total = db.scalar(stmt_count)
+
+    offset = (page - 1) * limit
+
+    stmt = select(Product).limit(limit).offset(offset)
     product_db = db.scalars(stmt).all()
 
-    return product_db
+    return {"total": total, "items": product_db}
 
 
 @router.get('/{product_id}', response_model=ResponseProduct)

@@ -25,3 +25,8 @@ class ResponseProduct(BaseModel):
     price: float
     stock: int
     created_at: datetime
+
+
+class PaginatedProducts(BaseModel):
+    total: int
+    items: list[ResponseProduct]

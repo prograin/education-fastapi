@@ -1,3 +1,5 @@
-UPDATE products
-SET products.name=name
-WHERE product.id = 1
+-- SELECT *
+-- FROM products
+-- LIMIT 10 OFFSET 10
+
+SELECT COUNT(*) FROM products
