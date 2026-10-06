@@ -5,3 +5,6 @@ SQLAlchemy==2.0.51
 uvicorn==0.39.0
 psycopg2==2.9.12
 requests==2.32.5
+pwdlib[argon2]==0.2.1
+PyJWT==2.14.0
+python-multipart==0.0.20
